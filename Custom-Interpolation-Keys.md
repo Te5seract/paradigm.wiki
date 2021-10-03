@@ -1,0 +1,66 @@
+## Introduction
+
+With Paradigm you have the option to define your own interpolation keys and values. This is to give as much flexibility as possible and enables you some ability to define your own design patterns.
+
+***
+
+## defineValue()
+
+This method allows you to define an interpolation key.
+
+```javascript 
+this.extend.defineValue(accessorName, keys);
+```
+
+_**accessorName:**_ _string (required)_
+
+The accessor name is a reference for the inner workings of the library. It will use this accessor name as a reference to the values that will be set later.
+
+_**keys:**_ _array (required)_
+
+The keys are the valid interpolation keys that reserve the value's place. You can use more than one key for a single value to increase flexibility.
+
+```javascript
+this.extend.defineValue("myValue", ["custom-val", "custom-value"]);
+// {? custom-val ?} or {? custom-value ?} are now ready to have values attributed to them
+```
+
+***
+
+## setValue() 
+
+The set value method will set the value for the keys you've defined.
+
+```javascript
+this.extend.setValue(values);
+```
+
+_**values:**_ _object (required)_
+
+An object is made up of the defineValue name and the value attributed to it:
+
+```javascript
+// define values
+this.extend.defineValue("myValue", ["custom-val", "custom-value"]);
+this.extend.defineValue("footer", ["footer", "footer-content"]);
+
+// set values (multiple can be set in the one call)
+this.extend.setValue({
+    myValue : {
+        value : `
+            <div class="container">
+                <p>This is custom content</p>
+            </div>
+        `
+    },
+    footer : {
+        value : `
+            {% if {? tags ?} %}
+                <footer class="post-footer">
+                    {? tags ?}
+                </footer>
+            {% endif %}
+        `
+    }
+});
+```
