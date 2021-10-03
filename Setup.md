@@ -4,7 +4,9 @@ To start off with, the `{? content ?}` is a required interpolation value to disp
 
 ## renderToPost()
 
-This method is intended for direct post initialization. As each post is iterated through it will take a new instance of the Paradigm object.
+This method is intended for direct post initialization. As each post is iterated through it will take a new instance of the Paradigm object and reference is post content element directly.
+
+It is best practice to use the post's id for the post content class as seen below. It's also best to comment out any direct HTML interpolation values so as to not show ugly interpolation text as the theme is loading. Example below:
 
 ```html
 <!-- The post wrapper -->
@@ -13,6 +15,7 @@ This method is intended for direct post initialization. As each post is iterated
 
         <!-- the post item -->
         <article class="post" id="post-item">
+
             <!-- the post content -->
             <main class="post-content-{PostID}">
                 <!--
