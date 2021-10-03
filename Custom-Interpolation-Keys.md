@@ -147,3 +147,87 @@ new Paradigm(function () {
     });
 });
 ```
+
+***
+## Other Use Cases
+
+Custom interpolation keys can be used in other ways as well, including with custom post blocks or even for the markup render method.
+
+```javascript
+new Paradigm(function () {
+    this.posts(postList);  
+
+    // custom image block
+    this.blockImage(() => {
+        var html = `
+            <section class="image-wrapper">
+                {? image ?}
+
+                {? info ?}
+            </section>
+        `;
+
+        this.extend.data(html);
+
+        this.extend.defineKey("info", ["info", "information"]);
+
+        html = this.extend.setKeyValue({
+            info : {
+                value : "This is an image post"
+            }
+        });
+
+        return html;
+    });
+
+    // render post markup
+    this.render(".posts", "article", () => {
+        return(`
+            {? content ?}
+        `);
+    });
+});
+```
+
+The order in which a key's value is set matters too.
+
+```javascript
+new Paradigm(function () {
+    this.posts(postList);
+
+    // render post markup
+    this.render(".posts", "article", () => {
+        var html = `
+            {? content ?}
+
+            {? footer ?}
+        `;
+
+        this.extend.defineKey("footer", ["footer", "footer-content"]);
+        this.extend.defineKey("controls", ["controls", "footer-controls"]);
+
+        html = this.extend.setKeyValue({
+            footer : {
+                value : `
+                    <footer class="post-footer">
+                        {% each {? controls ?} as {? control ?} %}
+                            {? control ?}
+                        {% endeach %}
+                    </footer>
+                `
+            },
+            controls : {
+                value : [
+                    `<li>{? reblog ?}</li>`,
+                    `<li>{? like ?}</li>`,
+                    `<li>{? notes ?}</li>`
+                ]
+            }
+        });
+
+        return html;
+    });
+});
+```
+
+In the above example, the `{? controls ?}` key needs a reference before values can be given to it, hence the reason footer is given a value first.
