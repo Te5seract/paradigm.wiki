@@ -82,9 +82,9 @@ The image set block has some reserved interpolation keys:
 
 `{? img ?} or {? image ?} or {? images ?}` outputs the post's image set content
 
-`{? img-url ?} {? image-url ?}` is going to hold an array value of the post's image urls
+`{? img-url ?} or {? image-url ?}` is going to hold an array value of the post's image urls
 
-`{? use-paradigm-imageset ?} {? use-paradigm-photoset ?}` is going to hold a custom `<paradigm-photoset>` element to display the default image set.
+`{? use-paradigm-imageset ?} or {? use-paradigm-photoset ?}` is going to hold a custom `<paradigm-photoset>` element to display the default image set.
 
 ```javascript
 this.blockImageSet(() => {
@@ -122,17 +122,17 @@ The ask block has some reserved interpolation keys:
 
 `{? ask ?} or {? question ?}` outputs the asker's question
 
-`{? asker-name ?} {? asker ?}` outputs the asker's name
+`{? asker-name ?} or {? asker ?}` outputs the asker's name
 
-`{? asker-url ?} {? asker-link ?}` outputs the asker's url
+`{? asker-url ?} or {? asker-link ?}` outputs the asker's url
 
 `{? answer ?}` outputs the answerer's answer as built HTML
 
 `{? answer-text ?}` outputs the answerer's answer as just text, if there is no answer this will be blank. Logic blocks work with this.
 
-`{? answer-name ?} {? answerer ?}` outputs the answerer's  name
+`{? answer-name ?} or {? answerer ?}` outputs the answerer's  name
 
-`{? answer-url ?} {? answer-link ?}` outputs the answerer's url
+`{? answer-url ?} or {? answer-link ?}` outputs the answerer's url
 
 ```javascript
 this.blockAsk(() => {
@@ -159,11 +159,11 @@ Behind the scenes the `{? answer ?}` is technically a custom interpolation key, 
 
 The video block has some reserved interpolation keys:
 
-`{? vid ?} {? video ?}` outputs the video player
+`{? vid ?} or {? video ?}` outputs the video player
 
-`{? vid-url ?} {? video-url ?}` outputs the video url
+`{? vid-url ?} or {? video-url ?}` outputs the video url
 
-`{? vid-title ?} {? video-title ?}` outputs the video title - if there is one
+`{? vid-title ?} or {? video-title ?}` outputs the video title - if there is one
 
 ```javascript
 this.blockVideo(() => {
@@ -187,9 +187,9 @@ The video block has some reserved interpolation keys:
 
 `{? audio ?}` outputs the audio player
 
-`{? album-art ?} {? artwork ?}` outputs the album art url - if there is any
+`{? album-art ?} or {? artwork ?}` outputs the album art url - if there is any
 
-`{? album-art-image ?} {? album-art-img ?}` outputs the album art image - if there is any
+`{? album-art-image ?} or {? album-art-img ?}` outputs the album art image - if there is any
 
 ```javascript
 this.blockAudio(() => {
