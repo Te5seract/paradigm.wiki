@@ -1,3 +1,5 @@
+## Introduction
+
 Paradigm by default will already have a bunch of post content blocks defined out-of-the-box so that developers who don't know JS won't have to go about writing a bunch of code to display certain post content.
 
 These post blocks allow you to layout a post's content type however you please.
