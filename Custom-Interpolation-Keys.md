@@ -3,6 +3,39 @@
 With Paradigm you have the option to define your own interpolation keys and values. This is to give as much flexibility as possible and enables you some ability to define your own design patterns.
 
 ***
+## data()
+
+The data method takes markup string to prepare it for interpolation.
+
+```javascript
+this.extend.data(markup);
+```
+
+markup: string (required)
+
+The HTML string to prepare for interpolation
+***
+## getRenderMarkup()
+
+Before creating any custom keys and values it's best to have a reference to the render markup. This method intercepts the render method and allows you to inject your own HTML into it.
+
+```javascript
+getRenderMarkup(callback);
+```
+
+_**callback:**_ _function (required)_
+
+The callback method takes a single parameter that gives you the render HTML markup so you can alter it.
+
+```javascript
+this.getRenderMarkup((html) => {
+    return html;
+});
+```
+
+Before the HTML is returned you can use the defineValue method and the setValue method
+***
+
 
 ## defineValue()
 
@@ -62,5 +95,52 @@ this.extend.setValue({
             {% endif %}
         `
     }
+});
+```
+
+***
+## context
+
+In context all of this should end up looking like this: 
+
+```javascript
+this.getRenderMarkup((html) => {
+    // define values
+    this.extend.defineValue("myValue", ["custom-val", "custom-value"]);
+    this.extend.defineValue("footer", ["footer", "footer-content"]);
+
+    this.extend.data(html);
+
+    // set values (multiple can be set in the one call)
+    html = this.extend.setValue({
+        myValue : {
+            value : `
+                <div class="container">
+                    <p>This is custom content</p>
+                </div>
+            `
+        },
+        footer : {
+            value : `
+                {% if {? tags ?} %}
+                    <footer class="post-footer">
+                        {? tags ?}
+                    </footer>
+                {% endif %}
+            `
+        }
+    });
+
+    return html;
+});
+
+this.render(".posts", "article", () => {
+   return(`
+       {? content ?}
+
+       {? custom-val ?}
+
+       {? footer ?}
+   `);
 });
 ```
