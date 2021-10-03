@@ -5,7 +5,7 @@ With Paradigm you have the option to define your own interpolation keys and valu
 ***
 ## data()
 
-The data method takes markup string to prepare it for interpolation.
+The data method takes an html markup string to prepare it for interpolation.
 
 ```javascript
 this.extend.data(markup);
