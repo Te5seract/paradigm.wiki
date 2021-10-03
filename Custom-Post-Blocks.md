@@ -111,3 +111,126 @@ this.blockImageSet(() => {
     `);
 });
 ```
+
+***
+
+## blockAsk()
+
+The ask block has some reserved interpolation keys:
+
+`{? ask ?} or {? question ?}` outputs the asker's question
+
+`{? asker-name ?} {? asker ?}` outputs the asker's name
+
+`{? asker-url ?} {? asker-link ?}` outputs the asker's url
+
+`{? answer ?}` outputs the answerer's answer as built HTML
+
+`{? answer-text ?}` outputs the answerer's answer as just text, if there is no answer this will be blank. Logic blocks work with this.
+
+`{? answer-name ?} {? answerer ?}` outputs the answerer's  name
+
+`{? answer-url ?} {? answer-link ?}` outputs the answerer's url
+
+```javascript
+this.blockAsk(() => {
+    return(`
+        {% if {? source ?} %}
+            {? source ?}
+        {% endif %}
+
+        <section class="_paradigm-question-wrapper">
+            <p>Asked by: <a href="{? asker-url ?}">{? asker-name ?}</a></p>
+            {? ask ?}
+        </section>
+
+        {? answer ?}
+    `);
+});
+```
+
+Behind the scenes the `{? answer ?}` is technically a custom interpolation key, it holds HTML markup to the answerer's answer.
+
+***
+
+## blockVideo()
+
+The video block has some reserved interpolation keys:
+
+`{? vid ?} {? video ?}` outputs the video player
+
+`{? vid-url ?} {? video-url ?}` outputs the video url
+
+`{? vid-title ?} {? video-title ?}` outputs the video title - if there is one
+
+```javascript
+this.blockVideo(() => {
+    return(`
+        {% if {? source ?} %}
+            {? source ?}
+        {% endif %}
+        
+        <section class="_paradigm-video-wrapper">
+            {? video ?}
+        </section>
+    `);
+});
+```
+
+***
+
+## blockAudio()
+
+The video block has some reserved interpolation keys:
+
+`{? audio ?}` outputs the audio player
+
+`{? album-art ?} {? artwork ?}` outputs the album art url - if there is any
+
+`{? album-art-image ?} {? album-art-img ?}` outputs the album art image - if there is any
+
+```javascript
+this.blockAudio(() => {
+    return(`
+        {% if {? source ?} %}
+            {? source ?}
+        {% endif %}
+
+        <section class="_paradigm-audio-wrapper">
+            {? audio ?}
+        </section>
+    `);
+});
+```
+
+***
+
+## blockLink()
+
+The link block has some reserved interpolation keys:
+
+`{? link ?}` outputs the link
+
+`{? img ?} or {? image ?} or {? images ?}` outputs the link preview image - if there is one
+
+`{? title ?}` outputs the link title
+
+`{? url ?}` outputs the link url
+
+`{? link-src ?} or {? link-source ?}` outputs the link source
+
+`{? description ?}` outputs the link description
+
+```javascript
+this.blockLink(() => {
+    return(`
+        {% if {? source ?} %}
+            {? source ?}
+        {% endif %}
+
+        <section class="_paradigm-link-wrapper">
+            {? link ?}
+        </section>
+    `);
+});
+```
