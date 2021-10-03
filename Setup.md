@@ -62,6 +62,8 @@ _This does not work with infinite scroll_
 
 This method renders out post content via HTML based interpolation. A little more is happening in this instance so I will go over it below the code example.
 
+### Params:
+
 `renderToElement(container, postItem)`
 
 _**container:**_ _string (required)_
@@ -148,6 +150,8 @@ Everything except for the `post` property is accessible with the `{?  ?}` tags. 
 _This does not work with infinite scroll_
 
 This method is more JS centric. It will build each post and append them to the post container. Which means less HTML and more JS.
+
+### Params:
 
 `render(container, post, callback)`
 
