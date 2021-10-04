@@ -38,7 +38,7 @@ Where the post content will be inserted
             </main>
 
             <!-- paradigm scripts -->
-            <script type="module">
+            <script>
                 new Paradigm(function () {
                     this.posts([{
                         post : {NPF}
