@@ -62,7 +62,7 @@ this.extend.defineKey("myValue", ["custom-val", "custom-value"]);
 
 ## setKeyValue() 
 
-The set value method will set the value for the keys you've defined. This method also returns the interpolated HTML data passed into the `this.extend.data()` method.
+This method will set the value for the keys you've defined. This method also returns the interpolated HTML data passed into the `this.extend.data()` method.
 
 ```javascript
 this.extend.setKeyValue(values);
@@ -73,12 +73,15 @@ _**values:**_ _object (required)_
 An object is made up of the defineValue name and the value attributed to it:
 
 ```javascript
+// prepare for interpolation
+this.extend.data(html);
+
 // define values
 this.extend.defineKey("myValue", ["custom-val", "custom-value"]);
 this.extend.defineKey("footer", ["footer", "footer-content"]);
 
 // set values (multiple can be set in the one call)
-this.extend.setKeyValue({
+html = this.extend.setKeyValue({
     myValue : {
         value : `
             <div class="container">
