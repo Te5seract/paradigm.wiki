@@ -2,6 +2,8 @@ Setup can take a few different forms. I will start off with one that I think wil
 
 To start off with, the `{? content ?}` is a required interpolation value to display the post content. The `post` property is also a required property, it will always be used as the key to the `{NPF}` value.
 
+Of the 3 different render methods below you need only use one of them. They're already formatted for use.
+
 ***
 
 ## renderToPost()
