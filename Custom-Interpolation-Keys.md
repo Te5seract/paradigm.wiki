@@ -108,6 +108,9 @@ new Paradigm(function () {
     this.posts(postList);  
 
     this.getRenderMarkup((html) => {
+        // give the interpolation engine a reference to the HTML you're modifying
+        this.extend.data(html);
+
         // define values
         this.extend.defineValue("myValue", ["custom-val", "custom-value"]);
         this.extend.defineValue("footer", ["footer", "footer-content"]);
