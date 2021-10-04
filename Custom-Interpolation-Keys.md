@@ -203,6 +203,8 @@ new Paradigm(function () {
             {? footer ?}
         `;
 
+        this.extend.data(html);
+
         this.extend.defineKey("footer", ["footer", "footer-content"]);
         this.extend.defineKey("controls", ["controls", "footer-controls"]);
 
