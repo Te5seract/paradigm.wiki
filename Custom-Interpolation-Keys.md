@@ -33,7 +33,7 @@ this.getRenderMarkup((html) => {
 });
 ```
 
-Before the HTML is returned you can use the defineValue method and the setValue method
+Before the HTML is returned you can use the defineValue method and the setKeyValue method
 ***
 
 
@@ -62,7 +62,7 @@ this.extend.defineKey("myValue", ["custom-val", "custom-value"]);
 
 ## setKeyValue() 
 
-The set value method will set the value for the keys you've defined.
+The set value method will set the value for the keys you've defined. This method also returns the interpolated HTML data passed into the `this.extend.data()` method.
 
 ```javascript
 this.extend.setKeyValue(values);
