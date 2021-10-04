@@ -24,7 +24,7 @@ Where the post content will be inserted
 
 ```html
 <!-- The post wrapper -->
-<section class="posts">
+<section>
     {block:Posts}
 
         <!-- the post item -->
@@ -39,8 +39,6 @@ Where the post content will be inserted
 
             <!-- paradigm scripts -->
             <script type="module">
-                import Paradigm from "https://dl.dropbox.com/s/ztsegy0ywaj4c5v/Paradigm.js";
-
                 new Paradigm(function () {
                     this.posts([{
                         post : {NPF}
@@ -91,9 +89,7 @@ The post item template to reference
 
 </section>
 
-<script type="module">
-    import Paradigm from "https://dl.dropbox.com/s/ztsegy0ywaj4c5v/Paradigm.js";
-
+<script>
     var postList = [];
             
     {block:Posts}
@@ -173,9 +169,7 @@ The callback is where the post item's markup is written.
 <!-- The post wrapper -->
 <section class="posts"></section>
 
-<script type="module">
-    import Paradigm from "https://dl.dropbox.com/s/ztsegy0ywaj4c5v/Paradigm.js";
-
+<script>
     var postList = [];
             
     {block:Posts}
