@@ -115,11 +115,11 @@ new Paradigm(function () {
         this.extend.data(html);
 
         // define values
-        this.extend.defineValue("myValue", ["custom-val", "custom-value"]);
-        this.extend.defineValue("footer", ["footer", "footer-content"]);
+        this.extend.defineKey("myValue", ["custom-val", "custom-value"]);
+        this.extend.defineKey("footer", ["footer", "footer-content"]);
 
         // set values (multiple can be set in the one call)
-        html = this.extend.setValue({
+        html = this.extend.setKeyValue({
             myValue : {
                 value : `
                     <div class="container">
